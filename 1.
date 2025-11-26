@@ -1,0 +1,36 @@
+class Burger:
+
+
+    def __init__(self):
+        self.bun = ""
+        self.patty = ""
+        self.sauce = ""
+        
+    def add_bun(self, bun):
+        self.bun = bun
+        return self
+
+    def add_patty(self, patty):
+        self.patty = patty
+        return self
+
+    def add_sauce(self, sauce):
+        self.sauce = sauce
+        return self
+
+    def __str__(self):
+        return f"Burger with {self.bun} bun,{self.patty} patty,and {self.sauce} sauce"
+
+
+burger = Burger().add_bun("Brioche").add_patty("Beef").add_sauce("Tarter Sauce")
+print(burger)
+
+
+
+
+
+
+
+ 
+
+
