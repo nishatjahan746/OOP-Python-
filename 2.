@@ -1,0 +1,56 @@
+class Player:
+    def __init__(self,name):
+        self.name = name
+        self.run = 0
+        self.out = False
+    def update_run(self,runs):
+        self.run += runs
+
+class team:
+    def __init__(self,name):
+        self.name = name
+        self.players = []
+    def add_player(self,player):
+        self.players.append(player)
+    def remove_player(self,player):
+        if player in self.players:
+            self.players.remove(player)
+    def get_total(self):
+        total = 0
+        for p in self.players:
+           
+            total += p.run
+        return total
+    def get_high_s(self):
+        if len(self.players)==0:
+            return None
+        higest = self.players[0]
+        for p in self.players:
+            if p.run > higest.run:
+                higest = p
+        return higest
+    
+def get_results(team1,team2):
+    score1=team1.get_total()
+    score2=team2.get_total()
+    if score1>score2:
+        winner = team1
+    else:
+        winner = team2
+    top_player = winner.get_high_s()
+    print(f'{winner.name} and {top_player.name} is higest')
+p1= Player("player - 1")
+p2= Player("player - 2")
+p3= Player("player - 3")
+
+p1.update_run(30)
+p2.update_run(45)
+p3.update_run(10)
+
+teamA = team("team-A")
+teamA.add_player(p1)
+teamA.add_player(p2)
+
+teamB= team("team-B")
+teamB.add_player(p3)
+get_results(teamA,teamB)
